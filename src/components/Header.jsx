@@ -52,9 +52,16 @@ const Header = (props) => {
     };
 
     const scrollToSection = (id) => {
-        const element = document.querySelector(id);
-        if (element) {
-            element.scrollIntoView({ behavior: 'smooth' });
+        if (id === '#hero') {
+            // Scroll to absolute top for Home
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        } else {
+            const element = document.querySelector(id);
+            if (element) {
+                const navbarHeight = 70; // Account for sticky navbar
+                const elementPosition = element.getBoundingClientRect().top + window.scrollY;
+                window.scrollTo({ top: elementPosition - navbarHeight, behavior: 'smooth' });
+            }
         }
         setMobileOpen(false);
     };
@@ -110,64 +117,63 @@ const Header = (props) => {
 
     return (
         <>
-            <HideOnScroll {...props}>
-                <AppBar position="sticky" color="default" sx={{
-                    backgroundColor: theme.palette.mode === 'dark' ? 'rgba(30,30,30,0.8)' : 'rgba(255,255,255,0.8)',
-                    backdropFilter: 'blur(20px)',
-                    borderBottom: 1,
-                    borderColor: 'divider'
-                }}>
-                    <Container maxWidth="lg">
-                        <Toolbar disableGutters sx={{ minHeight: { xs: 56, md: 64 } }}>
-                            <Typography
-                                variant="h5"
-                                noWrap
-                                component="a"
-                                href="#"
-                                sx={{
-                                    mr: 2,
-                                    display: 'flex',
-                                    fontWeight: 800,
-                                    letterSpacing: '.1rem',
-                                    color: 'text.primary',
-                                    textDecoration: 'none',
-                                    flexGrow: 1,
-                                    fontSize: { xs: '1.25rem', md: '1.5rem' }
-                                }}
-                            >
-                                NOORI
-                            </Typography>
+            <AppBar position="sticky" color="default" sx={{
+                backgroundColor: theme.palette.mode === 'dark' ? 'rgba(30,30,30,0.95)' : 'rgba(255,255,255,0.95)',
+                backdropFilter: 'blur(20px)',
+                borderBottom: 1,
+                borderColor: 'divider',
+                zIndex: 1100
+            }}>
+                <Container maxWidth="lg">
+                    <Toolbar disableGutters sx={{ minHeight: { xs: 56, md: 64 } }}>
+                        <Typography
+                            variant="h5"
+                            noWrap
+                            component="a"
+                            href="#"
+                            sx={{
+                                mr: 2,
+                                display: 'flex',
+                                fontWeight: 800,
+                                letterSpacing: '.1rem',
+                                color: 'text.primary',
+                                textDecoration: 'none',
+                                flexGrow: 1,
+                                fontSize: { xs: '1.25rem', md: '1.5rem' }
+                            }}
+                        >
+                            NOORI
+                        </Typography>
 
-                            {/* Mobile menu button */}
-                            <IconButton
-                                color="inherit"
-                                aria-label="open drawer"
-                                edge="end"
-                                onClick={handleDrawerToggle}
-                                sx={{ display: { md: 'none' } }}
-                            >
-                                <MenuIcon />
+                        {/* Mobile menu button */}
+                        <IconButton
+                            color="inherit"
+                            aria-label="open drawer"
+                            edge="end"
+                            onClick={handleDrawerToggle}
+                            sx={{ display: { md: 'none' } }}
+                        >
+                            <MenuIcon />
+                        </IconButton>
+
+                        {/* Desktop navigation */}
+                        <Box sx={{ display: { xs: 'none', md: 'flex' }, gap: 1, alignItems: 'center' }}>
+                            {navItems.map((item) => (
+                                <Button
+                                    key={item.label}
+                                    onClick={() => scrollToSection(item.id)}
+                                    sx={{ color: 'text.primary', fontWeight: 500, '&:hover': { color: 'secondary.main' } }}
+                                >
+                                    {item.label}
+                                </Button>
+                            ))}
+                            <IconButton sx={{ ml: 1 }} onClick={toggleColorMode} color="inherit">
+                                {theme.palette.mode === 'dark' ? <Brightness7Icon /> : <Brightness4Icon />}
                             </IconButton>
-
-                            {/* Desktop navigation */}
-                            <Box sx={{ display: { xs: 'none', md: 'flex' }, gap: 1, alignItems: 'center' }}>
-                                {navItems.map((item) => (
-                                    <Button
-                                        key={item.label}
-                                        onClick={() => scrollToSection(item.id)}
-                                        sx={{ color: 'text.primary', fontWeight: 500, '&:hover': { color: 'secondary.main' } }}
-                                    >
-                                        {item.label}
-                                    </Button>
-                                ))}
-                                <IconButton sx={{ ml: 1 }} onClick={toggleColorMode} color="inherit">
-                                    {theme.palette.mode === 'dark' ? <Brightness7Icon /> : <Brightness4Icon />}
-                                </IconButton>
-                            </Box>
-                        </Toolbar>
-                    </Container>
-                </AppBar>
-            </HideOnScroll>
+                        </Box>
+                    </Toolbar>
+                </Container>
+            </AppBar>
 
             {/* Mobile drawer */}
             <Drawer
