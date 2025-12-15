@@ -1,0 +1,15 @@
+/* Global Overrides if needed beyond CssBaseline */
+html {
+  scroll-behavior: smooth;
+}
+
+::selection {
+  background-color: #00897b; /* Secondary Main */
+  color: white;
+}
+
+@keyframes wobble {
+  0% { border-radius: 60% 40% 30% 70% / 60% 30% 70% 40%; }
+  50% { border-radius: 30% 60% 70% 40% / 50% 60% 30% 60%; }
+  100% { border-radius: 60% 40% 30% 70% / 60% 30% 70% 40%; }
+}
