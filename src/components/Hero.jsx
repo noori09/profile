@@ -59,7 +59,8 @@ const Hero = () => {
                                 color: 'text.secondary',
                                 px: { xs: 1, md: 0 }
                             }}>
-                                Frontend Engineer with 7 years of experience building and scaling production-grade web applications, including greenfield frontend systems developed from scratch. Strong expertise in React, TypeScript, Redux Toolkit (RTK Query), and Material UI/Kendo UI, with a focus on frontend architecture, state management, and API-driven UI design. Experienced in delivering enterprise and client-facing platforms in Agile environments, driving performance optimizations, enforcing code quality standards, and building reliable, maintainable user interfaces for complex business workflows.
+                                Frontend Engineer with 7 years of experience building enterprise-scale web applications from scratch.
+                                Specialized in React, TypeScript, Redux Toolkit (RTK Query), and modern frontend architecture, with a strong focus on performance, scalability, and maintainable UI systems for complex business workflows.
                             </Typography>
                             <Box sx={{ display: 'flex', gap: 2, justifyContent: { xs: 'center', md: 'flex-start' } }}>
                                 <Button
