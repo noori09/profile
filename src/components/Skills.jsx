@@ -22,7 +22,7 @@ const skillsData = [
     {
         category: "Frontend Engineering",
         icon: <CodeIcon />,
-        skills: ["React.js", "TypeScript", "JavaScript (ES6+)", "HTML5", "CSS3", "Vite"]
+        skills: ["ReactJS", "NextJS","TypeScript", "JavaScript (ES6+)", "HTML5", "CSS3", "Vite"]
     },
     {
         category: "State Management & Data",
@@ -42,12 +42,12 @@ const skillsData = [
     {
         category: "Performance & UX",
         icon: <SpeedIcon />,
-        skills: ["Code Splitting", "Lazy Loading", "Memoization", "Web Vitals (CLS)"]
+        skills: ["Code Splitting", "Lazy Loading", "Memoization"]
     },
     {
         category: "Testing & Quality",
         icon: <BugReportIcon />,
-        skills: ["Jest", "React Testing Library", "SonarQube", "Code Quality Gates"]
+        skills: ["Vitest","Jest", "React Testing Library", "SonarQube", "Code Quality Gates"]
     },
     {
         category: "Security & Auth",
@@ -62,7 +62,7 @@ const skillsData = [
     {
         category: "Tools",
         icon: <IntegrationInstructionsIcon />,
-        skills: ["Git", "Bitbucket", "JIRA", "Confluence", "Postman", "Figma"]
+        skills: ["n8n","Meta Graph API","Google Gemini AI","Git", "JIRA", "Confluence", "Postman", "Figma"]
     }
 ];
 

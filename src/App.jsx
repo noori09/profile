@@ -6,6 +6,7 @@ import Header from './components/Header';
 import Hero from './components/Hero';
 import Journey from './components/Journey';
 import Skills from './components/Skills';
+import PrepPilot from './components/PrepPilot';
 import Projects from './components/Projects';
 import Contact from './components/Contact';
 import '@fontsource/inter/300.css';
@@ -24,6 +25,7 @@ function App() {
           <Hero />
           <Journey />
           <Skills />
+          <PrepPilot />
           <Projects />
           <Contact />
         </Box>

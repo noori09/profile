@@ -38,6 +38,7 @@ const navItems = [
     { label: 'Home', id: '#hero' },
     { label: 'Journey', id: '#journey' },
     { label: 'Skills', id: '#skills' },
+    { label: 'PrepPilot', id: '#preppilot' },
     { label: 'Projects', id: '#projects' },
     { label: 'Contact', id: '#contact' },
 ];
